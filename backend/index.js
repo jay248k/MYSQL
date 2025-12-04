@@ -1,9 +1,9 @@
-const express=require('express');
-const pool = require('./utils/db.js');
-const cors = require('cors');
+import express from 'express';
+import pool from './utils/db.js';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
 
 const app=express();
-const cookieParser=require('cookie-parser');
 const PORT=3000;
 
 

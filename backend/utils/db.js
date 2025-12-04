@@ -1,8 +1,9 @@
-const pkg= require('pg');
+import pkg from 'pg';
 const { Pool } = pkg;
-
+import dotenv from 'dotenv';
+dotenv.config();
 const pool=new Pool({
-    connectionString:"postgresql://neondb_owner:npg_Psi6RyhIgo9S@ep-damp-salad-a44eyv3f-pooler.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+    connectionString:process.env.URL,
     ssl:{
         rejectUnauthorized:false,
     }
@@ -14,4 +15,4 @@ if(!pool){
     console.log("Database connected successfully");
 }
 
-module.exports=pool;
+export default pool;
